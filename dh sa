@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نور الصوت | المنصة الإسلامية</title>
+  <style>
+    body { background: #090d16; color: #fff; font-family: Tahoma, sans-serif; margin: 0; padding: 20px 20px 100px; }
+    .header { text-align: center; padding: 20px; background: #064e3b; border-radius: 15px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 15px; max-width: 1000px; margin: auto; }
+    .card { background: #131b2e; padding: 18px; border-radius: 12px; cursor: pointer; border: 1px solid #1e293b; transition: 0.2s; }
+    .card:hover { background: #1e293b; border-color: #10b981; }
+    .card h3 { margin: 0 0 8px; color: #10b981; font-size: 17px; }
+    .card p { margin: 0; color: #94a3b8; font-size: 14px; }
+    .add-box { max-width: 1000px; margin: 0 auto 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+    input { padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #131b2e; color: #fff; flex: 1; }
+    button { padding: 10px 20px; border-radius: 8px; border: none; background: #10b981; color: #000; font-weight: bold; cursor: pointer; }
+    .player { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; padding: 15px; text-align: center; border-top: 1px solid #1e293b; }
+    audio { width: 90%; max-width: 600px; height: 40px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>نور الصوت - المنصة الإسلامية</h1>
+  <p>اضغط على أي بطاقة للاستماع فوراً أو أضف رابط MP3 جديد</p>
+</div>
+
+<div class="add-box">
+  <input type="text" id="tName" placeholder="اسم الأنشودة أو السورة">
+  <input type="text" id="tUrl" placeholder="رابط ملف MP3 المباشر">
+  <button onclick="addNew()">+ إضافة وتشغيل</button>
+</div>
+
+<div class="grid" id="list"></div>
+
+<div class="player">
+  <div id="now" style="margin-bottom:8px; color:#10b981; font-weight:bold;">اختر مقطعاً للاستماع</div>
+  <audio id="aud" controls></audio>
+</div>
+
+<script>
+  var h = "https://";
+  var s8 = h + "server8.mp3quran.net/afs/";
+  var s12 = h + "server12.mp3quran.net/maher/";
+  var s11 = h + "server11.mp3quran.net/yasser/";
+  var rad = h + "https://radiojar.com";
+
+  var items = [
+    { name: "إذاعة القرآن الكريم - بث مباشر", artist: "بث متواصل 24 ساعة", url: rad },
+    { name: "سورة الفاتحة", artist: "مشاري العفاسي", url: s8 + "001.mp3" },
+    { name: "سورة الرحمن", artist: "ماهر المعيقلي", url: s12 + "055.mp3" },
+    { name: "سورة الملك", artist: "ياسر الدوسري", url: s11 + "067.mp3" },
+    { name: "سورة الواقعة", artist: "ماهر المعيقلي", url: s12 + "056.mp3" },
+    { name: "سورة الكهف", artist: "مشاري العفاسي", url: s8 + "018.mp3" },
+    { name: "سورة الإخلاص", artist: "مشاري العفاسي", url: s8 + "112.mp3" },
+    { name: "سورة الفلق", artist: "مشاري العفاسي", url: s8 + "113.mp3" },
+    { name: "سورة الناس", artist: "مشاري العفاسي", url: s8 + "114.mp3" }
+  ];
+
+  function show() {
+    var box = document.getElementById("list");
+    box.innerHTML = "";
+    for (var i = 0; i < items.length; i++) {
+      (function(item) {
+        var d = document.createElement("div");
+        d.className = "card";
+        d.innerHTML = "<h3>▶ " + item.name + "</h3><p>" + item.artist + "</p>";
+        d.onclick = function() {
+          document.getElementById("now").innerText = "يشتغل الآن: " + item.name;
+          var p = document.getElementById("aud");
+          p.src = item.url;
+          p.play();
+        };
+        box.appendChild(d);
+      })(items[i]);
+    }
+  }
+
+  function addNew() {
+    var n = document.getElementById("tName").value;
+    var u = document.getElementById("tUrl").value;
+    if (n && u) {
+      items.unshift({ name: n, artist: "مضاف يدوياً", url: u });
+      document.getElementById("tName").value = "";
+      document.getElementById("tUrl").value = "";
+      show();
+    }
+  }
+
+  show();
+</script>
+</body>
+</html>
